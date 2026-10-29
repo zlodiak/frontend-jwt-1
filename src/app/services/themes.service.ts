@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
@@ -10,6 +10,11 @@ export class ThemesService {
   constructor(private http: HttpClient) {}
 
   setTheme(themeName: string) {
-    return this.http.post(this.apiUrl, { theme: themeName });
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    const options = {
+      headers,
+      withCredentials: true
+    };
+    return this.http.post(this.apiUrl, { theme: themeName }, options);
   }
 }
