@@ -26,3 +26,9 @@
 </ng-template>
 
 <button (click)="refreshThemes()">Обновить</button>
+
+<br>
+<button (click)="startRefreshInterval()">запустить интервал обновления</button>
+<span *ngIf="isIntervalRunning(); else stopped">Запущен</span>
+<ng-template #stopped>Остановлен</ng-template>
+<button (click)="stopInterval()">остановить интервал</button>

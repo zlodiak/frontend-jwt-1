@@ -24,6 +24,7 @@ export class ThemesComponent implements OnInit {
 
   themes: Theme[] = [];
   loading = false;
+  intervalLink: number | null = null;
 
   ngOnInit() {
     this.loading = true;
@@ -75,5 +76,22 @@ export class ThemesComponent implements OnInit {
         console.error('Error fetching themes:', err);
       }
     });
+  }
+
+  startRefreshInterval() {
+    this.intervalLink = setInterval(async () => {
+      this.refreshThemes();
+    });
+  }
+
+  isIntervalRunning(): boolean {
+    return this.intervalLink !== null;
+  }
+
+  stopInterval() {
+    if (!this.intervalLink) return;
+    clearInterval(this.intervalLink);
+    this.intervalLink = null;
+    this.cdr.detectChanges();
   }
 }
