@@ -17,4 +17,8 @@ export class ThemesService {
     };
     return this.http.post(this.apiUrl, { theme: themeName }, options);
   }
+
+  getAllThemes() {
+    return this.http.get(this.apiUrl);
+  }
 }
