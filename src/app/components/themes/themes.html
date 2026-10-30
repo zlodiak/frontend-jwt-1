@@ -1,1 +1,28 @@
 <h1>Themes</h1>
+
+<ng-container *ngIf="!loading; else spinner">
+  <table *ngIf="themes.length > 0">
+    <thead>
+      <tr>
+        <th>Название</th>
+        <th>Статус</th>
+        <th>Создана</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let theme of themes">
+        <td>{{ theme.theme }}</td>
+        <td>{{ statusLabel(theme.enabled) }}</td>
+        <td>{{ formatDate(theme.createdAt) }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="themes.length === 0">Тем пока нет</p>
+</ng-container>
+
+<ng-template #spinner>
+  <div class="spinner">Обновление...</div>
+</ng-template>
+
+<button (click)="refreshThemes()">Обновить</button>
