@@ -12,5 +12,5 @@
         </option>
     </select>    
     <input type="text" class="input-message" [formControl]="inputMessageControl">
-    <button class="create-message" (click)="createMessage()">create message</button>
+    <button class="create-message" (click)="createMessage()" [disabled]="!canCreateMessage()">create message</button>
 </div>

@@ -1,4 +1,4 @@
-import { Component, inject, model } from '@angular/core';
+import { Component, inject, model, computed } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { CommonModule, JsonPipe, NgFor } from '@angular/common';
@@ -32,6 +32,12 @@ export class BlogComponent {
   message = toSignal(this.inputMessageControl.valueChanges, { initialValue: '' });
 
   selectedThemeId = model('');
+
+  canCreateMessage = computed(() => {
+    const message = this.message()?.trim();
+    const themeId = this.selectedThemeId();
+    return message && themeId;
+  });
 
   themes = toSignal(this.themeService.getAllThemes().pipe(
     map((resp: any) => resp)
