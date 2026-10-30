@@ -1,1 +1,49 @@
-<h1>Auth</h1>
+<div class="auth-container">
+  <form class="auth-form" [formGroup]="authForm" (ngSubmit)="onSubmit()">
+    <h2 class="auth-title">Вход в аккаунт</h2>
+
+    <!-- Email -->
+    <div class="form-field" [class.error]="submitAttempt && email?.invalid">
+      <label class="form-label" for="email">
+        {{ emailLabel }}
+      </label>
+      <input
+        id="email"
+        type="email"
+        class="form-input"
+        [class.invalid]="submitAttempt && email?.invalid"
+        formControlName="email"
+        [placeholder]="emailPlaceholder"
+      />
+      @if (submitAttempt && email?.hasError('required')) {
+        <span class="error-message">{{ emailErrors.required }}</span>
+      }
+      @if (submitAttempt && email?.hasError('email')) {
+        <span class="error-message">{{ emailErrors.email }}</span>
+      }
+    </div>
+
+    <!-- Password -->
+    <div class="form-field" [class.error]="submitAttempt && password?.invalid">
+      <label class="form-label" for="password">
+        {{ passwordLabel }}
+      </label>
+      <input
+        id="password"
+        type="password"
+        class="form-input"
+        [class.invalid]="submitAttempt && password?.invalid"
+        formControlName="password"
+        [placeholder]="passwordPlaceholder"
+      />
+      @if (submitAttempt && password?.hasError('required')) {
+        <span class="error-message">{{ passwordErrors.required }}</span>
+      }
+    </div>
+
+    <!-- Submit -->
+    <button type="submit" class="auth-submit" [disabled]="authForm.invalid">
+      Войти
+    </button>
+  </form>
+</div>
