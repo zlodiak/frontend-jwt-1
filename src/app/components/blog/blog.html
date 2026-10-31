@@ -13,4 +13,19 @@
     </select>    
     <input type="text" class="input-message" [formControl]="inputMessageControl">
     <button class="create-message" (click)="createMessage()" [disabled]="!canCreateMessage()">create message</button>
+    <hr>
+
+<section *ngIf="themes().length > 0" id="blog">
+    <div *ngFor="let theme of themes()" class="theme">
+        <div>{{ theme.theme }}</div>
+        <div *ngFor="let m of messagesByTheme()[theme._id]" class="message-item">
+            {{ m.text }}
+        </div>
+    </div>
+</section>
+
+    <p *ngIf="themes().length === 0">Тем пока нет</p>    
 </div>
+
+
+<pre>{{ messagesByTheme |json }}</pre>

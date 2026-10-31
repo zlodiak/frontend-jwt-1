@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { forkJoin, map } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -16,5 +17,26 @@ export class MessagesService {
       withCredentials: true
     };
     return this.http.post(this.apiUrl, { id, message }, options);
+  }
+
+  getMessagesOfTheme(themeId: string) {
+    return this.http.get(this.apiUrl + '/of-theme/' + themeId);
+  }
+
+  getMessagesForAllThemes(themeIds: string[]) {
+    const requests = themeIds.map(id =>
+      this.getMessagesOfTheme(id).pipe(
+        map((messages: any) => ({ themeId: id, messages }))
+      )
+    );
+    return forkJoin(requests).pipe(
+      map(results => {
+        const result: Record<string, any[]> = {};
+        for (const r of results) {
+          result[r.themeId] = r.messages;
+        }
+        return result;
+      })
+    );
   }
 }
