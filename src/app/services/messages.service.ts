@@ -42,13 +42,14 @@ export class MessagesService {
   }
 
   uploadImage(file: File, themeId: string): Observable<any> {
-    const formData = new FormData();
-    formData.append('file', file, 'image.png');
-    const headers = new HttpHeaders();
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/octet-stream'
+    });
     const options = {
       headers,
-      withCredentials: true
+      withCredentials: true,
+      responseType: 'text'
     };
-    return this.http.patch('http://localhost:3000/images/' + themeId, formData, options);
+    return this.http.patch('http://localhost:3000/images/' + themeId, file);
   }
 }
