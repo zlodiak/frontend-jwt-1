@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { forkJoin, map } from 'rxjs';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -38,5 +39,17 @@ export class MessagesService {
         return result;
       })
     );
+  }
+
+  uploadImage(file: File, themeId: string): Observable<any> {
+    const formData = new FormData();
+    formData.append('image', file);
+    formData.append('themeId', themeId);
+    const headers = new HttpHeaders();
+    const options = {
+      headers,
+      withCredentials: true
+    };
+    return this.http.patch('http://localhost:3000/images', formData, options);
   }
 }
