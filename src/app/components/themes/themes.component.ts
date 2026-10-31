@@ -2,15 +2,7 @@ import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { finalize } from 'rxjs/operators';
 import { ThemesService } from '../../services/themes.service';
-
-interface Theme {
-  _id: string;
-  theme: string;
-  enabled: boolean;
-  createdAt: string;
-  updatedAt: string;
-  __v: number;
-}
+import { Theme } from '../../types';
 
 @Component({
   selector: 'app-themes',

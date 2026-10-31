@@ -6,14 +6,6 @@ import { ThemesService } from '../../services/themes.service';
 import { map, switchMap } from 'rxjs/operators';
 import { MessagesService } from '../../services/messages.service';
 
-interface Theme {
-  _id: string;
-  theme: string;
-  enabled: boolean;
-  createdAt: string;
-  updatedAt: string;
-  __v: number;
-}
 
 @Component({
   selector: 'app-blog',
