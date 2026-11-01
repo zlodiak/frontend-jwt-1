@@ -7,6 +7,7 @@ import {
   FormGroup,
 } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-auth',
@@ -17,6 +18,7 @@ import { CommonModule } from '@angular/common';
 export class AuthComponent implements OnInit {
   private fb = inject(FormBuilder);
   private destroyRef = inject(DestroyRef);
+  private http = inject(HttpClient);
 
   authForm!: FormGroup;
 
@@ -56,9 +58,18 @@ export class AuthComponent implements OnInit {
     this.submitAttempt = true;
 
     if (this.authForm.valid) {
-      console.log('Form submitted:', this.authForm.value);
-      this.authForm.reset();
-      this.submitAttempt = false;
+      this.http.get('http://localhost:3000/auth').subscribe({
+        next: (response) => {
+          console.log('Auth response:', response);
+        },
+        error: (error) => {
+          console.error('Auth error:', error);
+        },
+        complete: () => {
+          this.authForm.reset();
+          this.submitAttempt = false;
+        }
+      });
     }
   }
 }
