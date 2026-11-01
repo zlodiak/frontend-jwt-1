@@ -12,7 +12,9 @@
     </thead>
     <tbody>
       <tr *ngFor="let theme of themes">
-        <td>картинка</td>
+        <td>
+          <img *ngIf="theme.picture" [src]="theme.imageUrl" [alt]="theme.theme" style="width: 50px; height: 50px; object-fit: cover;">
+        </td>
         <td>{{ theme.theme }}</td>
         <td>{{ statusLabel(theme.enabled) }}</td>
         <td>{{ formatDate(theme.createdAt) }}</td>

@@ -1,5 +1,8 @@
 <h1>Image</h1>
 
+{{ uploadForm.value.themeId }}
+<button (click)="f()">fffff</button>
+
 <div class="main">
   <form [formGroup]="uploadForm">
     <div class="upload-form">
@@ -36,7 +39,7 @@
       <button
         type="button"
         (click)="upload()"
-        [disabled]="!selectedFile || uploading || !selectedThemeId"
+        [disabled]="!selectedFile || uploading || !uploadForm.value.themeId"
       >
         @if (uploading) {
           Загрузка...

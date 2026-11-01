@@ -19,7 +19,6 @@ interface Theme {
 export class ImageComponent implements OnInit {
   uploadForm!: FormGroup;
   selectedFile: File | null = null;
-  selectedThemeId = '';
   enabledThemes: Theme[] = [];
   loadingThemes = false;
   uploading = false;
@@ -50,14 +49,18 @@ export class ImageComponent implements OnInit {
       next: (themes) => {
         this.enabledThemes = themes;
         if (themes.length > 0) {
-          this.selectedThemeId = themes[0]._id;
-          this.uploadForm.patchValue({ themeId: this.selectedThemeId });
+          this.uploadForm.controls['themeId'].setValue(themes[0]._id);
+          this.uploadForm.patchValue({ themeId: this.uploadForm.controls['themeId'].value });
         }
       },
       error: (err) => {
         console.error('Ошибка загрузки тем:', err);
       }
     });
+  }
+
+  f() {
+    console.log(this.uploadForm);
   }
 
   onFileSelected(event: Event): void {
@@ -70,18 +73,18 @@ export class ImageComponent implements OnInit {
   }
 
   upload(): void {
-    if (!this.selectedFile || !this.selectedThemeId) return;
+    if (!this.selectedFile || !this.uploadForm.controls['themeId'].value) return;
 
     this.uploading = true;
     this.error = '';
     this.uploaded = false;
 
-    this.messagesService.uploadImage(this.selectedFile!, this.selectedThemeId).subscribe({
+    this.messagesService.uploadImage(this.selectedFile!, this.uploadForm.controls['themeId'].value).subscribe({
       next: () => {
         this.uploading = false;
         this.uploaded = true;
         this.selectedFile = null;
-        this.uploadForm.reset({ themeId: this.selectedThemeId });
+        this.uploadForm.reset({ themeId: this.uploadForm.controls['themeId'].value });
       },
       error: (err) => {
         this.uploading = false;

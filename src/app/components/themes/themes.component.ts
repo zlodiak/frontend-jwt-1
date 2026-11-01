@@ -28,7 +28,12 @@ export class ThemesComponent implements OnInit {
     ).subscribe({
       next: (data: any) => {
         console.log(data);
-        this.themes = data;
+        this.themes = data.map((t: Theme) => {
+          if (t.picture) {
+            t.imageUrl = URL.createObjectURL(t.picture);
+          }
+          return t;
+        });
         this.loading = false;
         this.cdr.markForCheck();
       },
@@ -61,7 +66,12 @@ export class ThemesComponent implements OnInit {
       })
     ).subscribe({
       next: (data: any) => {
-        this.themes = data;
+        this.themes = data.map((t: Theme) => {
+          if (t.picture) {
+            t.imageUrl = URL.createObjectURL(t.picture);
+          }
+          return t;
+        });
         this.loading = false;
         this.cdr.markForCheck();        
       },
