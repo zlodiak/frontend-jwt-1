@@ -27,6 +27,7 @@ export class ThemesComponent implements OnInit {
       })
     ).subscribe({
       next: (data: any) => {
+        console.log(data);
         this.themes = data;
         this.loading = false;
         this.cdr.markForCheck();

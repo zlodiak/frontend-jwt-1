@@ -4,6 +4,7 @@
   <table *ngIf="themes.length > 0">
     <thead>
       <tr>
+        <th>картинка</th>
         <th>Название</th>
         <th>Статус</th>
         <th>Создана</th>
@@ -11,6 +12,7 @@
     </thead>
     <tbody>
       <tr *ngFor="let theme of themes">
+        <td>картинка</td>
         <td>{{ theme.theme }}</td>
         <td>{{ statusLabel(theme.enabled) }}</td>
         <td>{{ formatDate(theme.createdAt) }}</td>

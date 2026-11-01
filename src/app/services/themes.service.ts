@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, Observable, catchError, forkJoin, map, mergeMap, of } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -21,7 +21,20 @@ export class ThemesService {
   }
 
   getAllThemes(): Observable<any[]> {
-    return this.http.get<any[]>(this.apiUrl);
+    return this.http.get<any[]>(this.apiUrl).pipe(
+      mergeMap(themes => {
+        const imageRequests = themes.map(theme => {
+          return theme.image
+            ? this.http
+                .get(`http://localhost:3000/themes/image/${theme.image}`, { responseType: 'blob' })
+                .pipe(catchError(() => of(null)))
+            : of(null);
+        });
+        return forkJoin(imageRequests).pipe(
+          map(images => themes.map((theme, i) => ({ ...theme, picture: images[i] })))
+        );
+      })
+    );
   }
 
   getEnabledThemes(): Observable<any[]> {
