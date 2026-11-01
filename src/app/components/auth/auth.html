@@ -1,4 +1,8 @@
 <div class="auth-container">
+  <button type="button" class="stop-int" (click)="stopIntervals()">
+    остановить интервалы
+  </button>
+
   <form class="auth-form" [formGroup]="authForm" (ngSubmit)="onSubmit()">
     <h2 class="auth-title">Вход в аккаунт</h2>
 
@@ -47,3 +51,5 @@
     </button>
   </form>
 </div>
+
+

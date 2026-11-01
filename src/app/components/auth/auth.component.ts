@@ -72,4 +72,15 @@ export class AuthComponent implements OnInit {
       });
     }
   }
+
+  stopIntervals(): void {
+    this.http.get('http://localhost:3000/auth/stop').subscribe({
+      next: (response) => {
+        console.log('Stop response:', response);
+      },
+      error: (error) => {
+        console.error('Stop error:', error);
+      }
+    });
+  }
 }
