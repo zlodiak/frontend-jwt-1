@@ -58,9 +58,15 @@ export class RegistrationComponent implements OnInit {
     this.submitAttempt = true;
 
     if (this.registrationForm.valid) {
-      this.http.post('http://localhost/login', this.registrationForm.value).subscribe({
+      this.http.post<{ accessToken: string; refreshToken: string }>(
+        'http://localhost:3000/login', 
+        this.registrationForm.value
+      )
+      .subscribe({
         next: (response) => {
           console.log('Registration response:', response);
+          localStorage.setItem('accessToken', response.accessToken);
+          localStorage.setItem('refreshToken', response.refreshToken);
         },
         error: (error) => {
           console.error('Registration error:', error);

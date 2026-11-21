@@ -7,15 +7,19 @@ import { ImageComponent } from './components/image/image.component';
 import { Load1Component } from './components/load1/load1.component';
 import { Load2Component } from './components/load2/load2.component';
 import { DinKompComponent } from './components/din-komp/din-komp.component';
+import { RegistrationComponent } from './components/registration/registration.component';
+import { Area1 } from './components/area1/area1';
 
 export const routes: Routes = [
   { path: 'blog', component: BlogComponent },
   { path: 'users', component: UsersComponent },
   { path: 'themes', component: ThemesComponent },
   { path: 'auth', component: AuthComponent },
+  { path: 'registration', component: RegistrationComponent },
   { path: 'image', component: ImageComponent },
   { path: 'load1', component: Load1Component },
   { path: 'load2', component: Load2Component },
   { path: 'din-komp', component: DinKompComponent },
+  { path: 'area1', component: Area1 },
   { path: '', redirectTo: '/blog', pathMatch: 'full' },
 ];
