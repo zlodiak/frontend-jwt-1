@@ -5,7 +5,7 @@ import {
   HttpHandler,
   HttpEvent,
 } from '@angular/common/http';
-import { catchError, switchMap, BehaviorSubject, filter, throwError, take } from 'rxjs';
+import { catchError, switchMap, BehaviorSubject, filter, throwError, take, retry } from 'rxjs';
 import { Observable } from 'rxjs';
 import { AuthService } from '../services/auth-service';
 
@@ -21,6 +21,7 @@ export class AuthInterceptor implements HttpInterceptor {
     next: HttpHandler
   ): Observable<HttpEvent<unknown>> {
     return next.handle(req).pipe(
+      retry(3),
       catchError((err, caught) => {
         if (err.status === 401 && !req.url.includes('/login') && !req.url.includes('/refresh-token')) {
           if (!this.authService.refreshToken()) {

@@ -24,8 +24,6 @@ export class AuthService {
 
   saveTokens(tokens: TokenResponse): void {
     if (tokens.refreshToken && tokens.accessToken) {
-      console.log('saveTokens', tokens.accessToken);
-      console.log('saveTokens', tokens.refreshToken);
       localStorage.setItem('refreshToken', tokens.refreshToken);
       localStorage.setItem('accessToken', tokens.accessToken);
     }
