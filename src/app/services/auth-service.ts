@@ -28,14 +28,12 @@ export class AuthService {
       console.log('saveTokens', tokens.refreshToken);
       localStorage.setItem('refreshToken', tokens.refreshToken);
       localStorage.setItem('accessToken', tokens.accessToken);
-      console.log(JSON.parse(localStorage['refreshToken']));
-      console.log(JSON.parse(localStorage['accessToken']));
     }
   }
 
   logout(): void {
     localStorage.removeItem('accessToken');
     localStorage.removeItem('refreshToken');
-    this.router.navigate(['/registration']);
+    this.router.navigate(['/login']);
   }
 }
