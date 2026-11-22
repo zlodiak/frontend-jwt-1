@@ -1,4 +1,4 @@
-.auth-container {
+.registration-container {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -6,7 +6,7 @@
   padding: 1rem;
 }
 
-.auth-form {
+.registration-form {
   width: 100%;
   max-width: 400px;
   padding: 2rem;
@@ -15,7 +15,7 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-.auth-title {
+.registration-title {
   margin: 0 0 1.5rem;
   font-size: 1.5rem;
   font-weight: 600;
@@ -67,7 +67,7 @@
   color: #e53935;
 }
 
-.auth-submit {
+.registration-submit {
   display: block;
   width: 100%;
   padding: 0.7rem;

@@ -20,67 +20,62 @@ export class AuthComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
   private http = inject(HttpClient);
 
-  authForm!: FormGroup;
+  registrationForm!: FormGroup;
 
   submitAttempt = false;
 
   // labels & messages
-  emailLabel = 'Email';
-  emailPlaceholder = 'example@mail.com';
-  emailErrors = { required: 'Поле обязательно для заполнения', email: 'Некорректный email' };
+  loginLabel = 'Логин';
+  loginPlaceholder = 'Введите логин';
+  loginErrors = { required: 'Поле обязательно для заполнения' };
 
   passwordLabel = 'Пароль';
   passwordPlaceholder = 'Введите пароль';
   passwordErrors = { required: 'Поле обязательно для заполнения' };
 
   ngOnInit(): void {
-    this.authForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
+    this.registrationForm = this.fb.group({
+      login: ['', [Validators.required]],
       password: ['', [Validators.required]],
     });
 
-    this.authForm.statusChanges
+    this.registrationForm.statusChanges
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => {
         this.submitAttempt = false;
       });
   }
 
-  get email() {
-    return this.authForm.get('email');
+  get login() {
+    return this.registrationForm.get('login');
   }
 
   get password() {
-    return this.authForm.get('password');
+    return this.registrationForm.get('password');
   }
 
   onSubmit(): void {
     this.submitAttempt = true;
 
-    if (this.authForm.valid) {
-      this.http.get('http://localhost:3000/auth').subscribe({
+    if (this.registrationForm.valid) {
+      this.http.post<{ accessToken: string; refreshToken: string }>(
+        'http://localhost:3000/login', 
+        this.registrationForm.value
+      )
+      .subscribe({
         next: (response) => {
-          console.log('Auth response:', response);
+          console.log('Registration response:', response);
+          localStorage.setItem('accessToken', response.accessToken);
+          localStorage.setItem('refreshToken', response.refreshToken);
         },
         error: (error) => {
-          console.error('Auth error:', error);
+          console.error('Registration error:', error);
         },
         complete: () => {
-          this.authForm.reset();
+          this.registrationForm.reset();
           this.submitAttempt = false;
         }
       });
     }
-  }
-
-  stopIntervals(): void {
-    this.http.get('http://localhost:3000/auth/stop').subscribe({
-      next: (response) => {
-        console.log('Stop response:', response);
-      },
-      error: (error) => {
-        console.error('Stop error:', error);
-      }
-    });
   }
 }

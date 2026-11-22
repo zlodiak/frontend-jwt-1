@@ -23,6 +23,7 @@ export class AuthInterceptor implements HttpInterceptor {
       catchError((err) => {
         if (err.status === 401) {
           const refreshToken = localStorage.getItem('refreshToken');
+          console.log('-------------------401:', refreshToken);
 
           if (refreshToken) {
             // Если refresh уже идёт — ждём
