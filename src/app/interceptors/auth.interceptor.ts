@@ -25,7 +25,6 @@ export class AuthInterceptor implements HttpInterceptor {
       catchError((err, caught) => {
         if (err.status === 401 && !req.url.includes('/login') && !req.url.includes('/refresh-token')) {
           if (!this.authService.refreshToken()) {
-            debugger
             this.authService.logout();
             return throwError(() => new Error('No refresh token'));
           }
