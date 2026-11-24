@@ -30,7 +30,38 @@ export class AuthInterceptor implements HttpInterceptor {
     return next.handle(authReq).pipe(
       catchError((error: HttpErrorResponse) => {
         if (error.status === 401) {
-          console.error('401 error occured');
+          if (!isRefreshing) {
+            isRefreshing = true;
+            refreshTokenSubject.next(null);
+
+            return this.authService.refreshToken().pipe(
+              switchMap((tokens) => {
+                isRefreshing = false;
+                refreshTokenSubject.next(tokens.accessToken);
+                const clonedRequest = authReq.clone({
+                  setHeaders: { Authorization: `Bearer ${tokens.accessToken}` }
+                });
+                return next.handle(clonedRequest);
+              }),
+              catchError((err) => {
+                isRefreshing = false;
+                refreshTokenSubject.next(null);
+                this.authService.logout();
+                return throwError(() => err);
+              })
+            );
+          } else {
+            return refreshTokenSubject.pipe(
+              filter((token) => token !== null),
+              take(1),
+              switchMap((token) => {
+                const clonedRequest = authReq.clone({
+                  setHeaders: { Authorization: `Bearer ${token!}` }
+                });
+                return next.handle(clonedRequest);
+              })
+            );
+          }
         }
         return throwError(() => error);
       })

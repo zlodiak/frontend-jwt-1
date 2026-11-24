@@ -17,7 +17,7 @@ export class AuthService {
 
   refreshToken(): Observable<TokenResponse> {
     const refreshToken = localStorage.getItem('refreshToken');
-    return this.http.post<TokenResponse>('http://localhost:3000/refresh-token', { refreshToken }).pipe(
+    return this.http.post<TokenResponse>('http://localhost:3000/refresh-token', { refreshToken }, { withCredentials: true }).pipe(
       tap((tokens) => this.saveTokens(tokens))
     );
   }
