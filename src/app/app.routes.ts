@@ -21,5 +21,5 @@ export const routes: Routes = [
   { path: 'load2', component: Load2Component },
   { path: 'din-komp', component: DinKompComponent },
   { path: 'area1', component: Area1 },
-  { path: '', redirectTo: '/blog', pathMatch: 'full' },
+  { path: '', redirectTo: '/auth', pathMatch: 'full' },
 ];

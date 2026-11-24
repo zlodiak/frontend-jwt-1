@@ -20,7 +20,7 @@ export class AuthComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
   private http = inject(HttpClient);
 
-  registrationForm!: FormGroup;
+  authForm!: FormGroup;
 
   submitAttempt = false;
 
@@ -34,12 +34,12 @@ export class AuthComponent implements OnInit {
   passwordErrors = { required: 'Поле обязательно для заполнения' };
 
   ngOnInit(): void {
-    this.registrationForm = this.fb.group({
+    this.authForm = this.fb.group({
       login: ['', [Validators.required]],
       password: ['', [Validators.required]],
     });
 
-    this.registrationForm.statusChanges
+    this.authForm.statusChanges
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => {
         this.submitAttempt = false;
@@ -47,32 +47,31 @@ export class AuthComponent implements OnInit {
   }
 
   get login() {
-    return this.registrationForm.get('login');
+    return this.authForm.get('login');
   }
 
   get password() {
-    return this.registrationForm.get('password');
+    return this.authForm.get('password');
   }
 
   onSubmit(): void {
     this.submitAttempt = true;
 
-    if (this.registrationForm.valid) {
+    if (this.authForm.valid) {
       this.http.post<{ accessToken: string; refreshToken: string }>(
         'http://localhost:3000/login', 
-        this.registrationForm.value
+        this.authForm.value
       )
       .subscribe({
         next: (response) => {
-          console.log('Registration response:', response);
+          console.log('auth response:', response);
           localStorage.setItem('accessToken', response.accessToken);
-          localStorage.setItem('refreshToken', response.refreshToken);
         },
         error: (error) => {
           console.error('Registration error:', error);
         },
         complete: () => {
-          this.registrationForm.reset();
+          this.authForm.reset();
           this.submitAttempt = false;
         }
       });
