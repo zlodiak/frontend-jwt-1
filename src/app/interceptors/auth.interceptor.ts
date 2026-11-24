@@ -4,8 +4,9 @@ import {
   HttpRequest,
   HttpHandler,
   HttpEvent,
+  HttpErrorResponse,
 } from '@angular/common/http';
-import { catchError, switchMap, BehaviorSubject, filter, throwError, take, retry, tap } from 'rxjs';
+import { catchError, switchMap, BehaviorSubject, filter, throwError, take } from 'rxjs';
 import { Observable } from 'rxjs';
 import { AuthService } from '../services/auth-service';
 
@@ -20,9 +21,18 @@ export class AuthInterceptor implements HttpInterceptor {
     req: HttpRequest<unknown>,
     next: HttpHandler
   ): Observable<HttpEvent<unknown>> {
-    return next.handle(req).pipe(
-      tap((v) => {
-        console.log(v)
+    const token = this.authService.getAccessToken();
+
+    const authReq = token
+      ? addToken(req, token)
+      : req;
+
+    return next.handle(authReq).pipe(
+      catchError((error: HttpErrorResponse) => {
+        if (error.status === 401) {
+          console.error('401 error occured');
+        }
+        return throwError(() => error);
       })
     );
   }

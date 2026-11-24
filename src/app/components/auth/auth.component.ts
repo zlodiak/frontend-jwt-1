@@ -60,7 +60,8 @@ export class AuthComponent implements OnInit {
     if (this.authForm.valid) {
       this.http.post<{ accessToken: string; refreshToken: string }>(
         'http://localhost:3000/login', 
-        this.authForm.value
+        this.authForm.value,
+        { withCredentials: true }
       )
       .subscribe({
         next: (response) => {
