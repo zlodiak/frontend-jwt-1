@@ -37,6 +37,7 @@ export class AuthInterceptor implements HttpInterceptor {
             return this.authService.refreshToken().pipe(
               switchMap((tokens) => {
                 isRefreshing = false;
+                localStorage.setItem('accessToken', tokens.accessToken);
                 refreshTokenSubject.next(tokens.accessToken);
                 const clonedRequest = authReq.clone({
                   setHeaders: { Authorization: `Bearer ${tokens.accessToken}` }
