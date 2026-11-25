@@ -18,20 +18,18 @@ export class AuthService {
   refreshToken(): Observable<TokenResponse> {
     const refreshToken = localStorage.getItem('refreshToken');
     return this.http.post<TokenResponse>('http://localhost:3000/refresh-token', { refreshToken }, { withCredentials: true }).pipe(
-      tap((tokens) => this.saveTokens(tokens))
+      tap((token) => this.saveaccessToken(token.accessToken))
     );
   }
 
-  saveTokens(tokens: TokenResponse): void {
-    if (tokens.refreshToken && tokens.accessToken) {
-      localStorage.setItem('refreshToken', tokens.refreshToken);
-      localStorage.setItem('accessToken', tokens.accessToken);
+  saveaccessToken(accessToken: string): void {
+    if (accessToken.length) {
+      localStorage.setItem('accessToken', accessToken);
     }
   }
 
   logout(): void {
     localStorage.removeItem('accessToken');
-    localStorage.removeItem('refreshToken');
     this.router.navigate(['/login']);
   }
 }
