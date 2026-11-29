@@ -9,6 +9,7 @@ import { Load2Component } from './components/load2/load2.component';
 import { DinKompComponent } from './components/din-komp/din-komp.component';
 import { RegistrationComponent } from './components/registration/registration.component';
 import { Area1 } from './components/area1/area1';
+import { PageExComponent } from './components/page-ex/page-ex.component';
 
 export const routes: Routes = [
   { path: 'blog', component: BlogComponent },
@@ -21,5 +22,6 @@ export const routes: Routes = [
   { path: 'load2', component: Load2Component },
   { path: 'din-komp', component: DinKompComponent },
   { path: 'area1', component: Area1 },
+  { path: 'page-ex', component: PageExComponent },
   { path: '', redirectTo: '/auth', pathMatch: 'full' },
 ];
