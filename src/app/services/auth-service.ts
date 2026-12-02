@@ -1,8 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Router } from '@angular/router';
-import { Observable, tap } from 'rxjs';
-import { TokenResponse } from '../types';
+import { BehaviorSubject, Observable, tap } from 'rxjs';
+import { TokenResponse, User } from '../types';
+
+interface AuthMeResponse {
+  login: string;
+  role: string;
+}
 
 @Injectable({
   providedIn: 'root',
@@ -10,6 +15,17 @@ import { TokenResponse } from '../types';
 export class AuthService {
   private http = inject(HttpClient);
   private router = inject(Router);
+
+  private userSubject = new BehaviorSubject<User | null>(null);
+  user$ = this.userSubject.asObservable();
+
+  getUser(): User | null {
+    return this.userSubject.value;
+  }
+
+  setUser(user: User | null): void {
+    this.userSubject.next(user);
+  }
 
   getAccessToken(): string | null {
     return localStorage.getItem('accessToken');
@@ -28,8 +44,30 @@ export class AuthService {
     }
   }
 
+  initialize(): Observable<User | null> {
+    const token = this.getAccessToken();
+    if (!token) {
+      return new Observable((observer) => observer.next(null));
+    }
+    return this.http
+      .get<AuthMeResponse>('http://localhost:3000/auth/me', {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      .pipe(
+        tap((response) => {
+          this.setUser({ login: response.login, role: response.role });
+          console.log('Auth initialized:', { login: response.login, role: response.role });
+        })
+      );
+  }
+
   logout(): void {
-    localStorage.removeItem('accessToken');
-    this.router.navigate(['/login']);
+    this.http.post('http://localhost:3000/logout', {}, { withCredentials: true }).subscribe({
+      complete: () => {
+        localStorage.removeItem('accessToken');
+        this.setUser(null);
+        this.router.navigate(['/login']);
+      }
+    });
   }
 }

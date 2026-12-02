@@ -10,6 +10,7 @@ import { DinKompComponent } from './components/din-komp/din-komp.component';
 import { RegistrationComponent } from './components/registration/registration.component';
 import { Area1 } from './components/area1/area1';
 import { PageExComponent } from './components/page-ex/page-ex.component';
+import { TimePageComponent } from './components/time-page/time-page.component';
 
 export const routes: Routes = [
   { path: 'blog', component: BlogComponent },
@@ -23,5 +24,6 @@ export const routes: Routes = [
   { path: 'din-komp', component: DinKompComponent },
   { path: 'area1', component: Area1 },
   { path: 'page-ex', component: PageExComponent },
+  { path: 'time-page', component: TimePageComponent },
   { path: '', redirectTo: '/auth', pathMatch: 'full' },
 ];

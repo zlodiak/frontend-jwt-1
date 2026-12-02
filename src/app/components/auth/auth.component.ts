@@ -8,6 +8,8 @@ import {
 } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
+import { AuthService } from '../../services/auth-service';
+import { TokenResponse } from '../../types';
 
 @Component({
   selector: 'app-auth',
@@ -19,6 +21,7 @@ export class AuthComponent implements OnInit {
   private fb = inject(FormBuilder);
   private destroyRef = inject(DestroyRef);
   private http = inject(HttpClient);
+  private authService = inject(AuthService);
 
   authForm!: FormGroup;
 
@@ -58,7 +61,7 @@ export class AuthComponent implements OnInit {
     this.submitAttempt = true;
 
     if (this.authForm.valid) {
-      this.http.post<{ accessToken: string; refreshToken: string }>(
+      this.http.post<TokenResponse>(
         'http://localhost:3000/login', 
         this.authForm.value,
         { withCredentials: true }
@@ -67,6 +70,9 @@ export class AuthComponent implements OnInit {
         next: (response) => {
           console.log('auth response:', response);
           localStorage.setItem('accessToken', response.accessToken);
+          if (response.user) {
+            this.authService.setUser(response.user);
+          }
         },
         error: (error) => {
           console.error('Registration error:', error);

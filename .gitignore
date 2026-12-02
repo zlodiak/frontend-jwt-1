@@ -39,6 +39,9 @@ testem.log
 /typings
 __screenshots__/
 
+# GigaCode config
+.gigacode_vsc/
+
 # System files
 .DS_Store
 Thumbs.db
